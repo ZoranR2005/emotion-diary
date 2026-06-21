@@ -1,0 +1,1097 @@
+/* ============================================
+   情绪治愈日记 - 小暖 Style
+   设计风格：可爱治愈 / 柔和温暖
+   ============================================ */
+
+/* ---------- CSS 变量 ---------- */
+:root {
+    --pink: #FFB5C2;
+    --pink-light: #FFD4DC;
+    --pink-dark: #F091A0;
+    --lavender: #C9B1FF;
+    --lavender-light: #E0D4FF;
+    --mint: #B5EACD;
+    --mint-light: #D4F5E3;
+    --peach: #FFDAB9;
+    --peach-light: #FFECD2;
+    --sky: #B5D8FF;
+    --sky-light: #D4E9FF;
+    --cream: #FFF8F0;
+    --cream-dark: #FFF0E0;
+    --white: #FFFFFF;
+    --text-primary: #5D4037;
+    --text-secondary: #8D6E63;
+    --text-light: #A1887F;
+    --shadow-soft: 0 4px 20px rgba(255, 181, 194, 0.25);
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.06);
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 28px;
+    --radius-xl: 36px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- 全局样式 ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    background: linear-gradient(135deg, #FFF5F5 0%, #FFF8F0 30%, #F5F0FF 60%, #F0FAF5 100%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ---------- 浮动装饰 ---------- */
+.floating-decorations {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.float-item {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.4;
+    animation: floatAround 8s ease-in-out infinite;
+    filter: blur(0.5px);
+}
+
+@keyframes floatAround {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    25% { transform: translateY(-20px) rotate(5deg) scale(1.1); }
+    50% { transform: translateY(-10px) rotate(-3deg) scale(0.95); }
+    75% { transform: translateY(-25px) rotate(2deg) scale(1.05); }
+}
+
+/* ---------- 主容器 ---------- */
+.app-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+}
+
+/* ---------- 头部 ---------- */
+.app-header {
+    text-align: center;
+    padding: 32px 20px 20px;
+    position: relative;
+}
+
+.header-content {
+    position: relative;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.logo-icon {
+    font-size: 3rem;
+    animation: bounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 4px 8px rgba(255, 181, 194, 0.4));
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.app-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #F091A0, #C9B1FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+}
+
+.mascot-name {
+    font-size: 1rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.header-subtitle {
+    margin-top: 8px;
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.header-decoration {
+    margin-top: 8px;
+    font-size: 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    opacity: 0.7;
+}
+
+/* ---------- 导航 ---------- */
+.app-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px 0 32px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-xl);
+    background: var(--white);
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--pink-light), var(--lavender-light));
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.nav-btn:hover::before {
+    opacity: 0.3;
+}
+
+.nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(255, 181, 194, 0.35);
+}
+
+.nav-btn.active {
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    color: var(--white);
+    border-color: transparent;
+    box-shadow: 0 6px 24px rgba(255, 181, 194, 0.45);
+    transform: translateY(-2px);
+}
+
+.nav-btn .nav-icon {
+    font-size: 1.3rem;
+    position: relative;
+    z-index: 1;
+}
+
+.nav-btn span:last-child {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- 视图切换 ---------- */
+.view {
+    display: none;
+    animation: fadeSlideIn 0.4s ease;
+}
+
+.view.active {
+    display: block;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- 日记视图布局 ---------- */
+.diary-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .diary-layout {
+        grid-template-columns: 1fr;
+    }
+    .trends-layout {
+        grid-template-columns: 1fr !important;
+    }
+    .discover-layout {
+        grid-template-columns: 1fr !important;
+    }
+    .app-title {
+        font-size: 1.6rem;
+    }
+}
+
+/* ---------- 面板通用 ---------- */
+.diary-panel,
+.trends-chart-panel,
+.trends-history-panel,
+.recommend-panel,
+.today-mood-card,
+.daily-tips-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(255, 181, 194, 0.15);
+    transition: var(--transition);
+}
+
+.diary-panel:hover,
+.trends-chart-panel:hover,
+.trends-history-panel:hover,
+.recommend-panel:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.panel-header h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.panel-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: -12px;
+    margin-bottom: 16px;
+}
+
+/* ---------- 日期选择 ---------- */
+.diary-date-input {
+    padding: 8px 16px;
+    border: 2px solid var(--pink-light);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    background: var(--cream);
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.diary-date-input:focus {
+    outline: none;
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(255, 181, 194, 0.2);
+}
+
+/* ---------- 心情快速选择 ---------- */
+.mood-quick-select {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.mood-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.mood-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: var(--cream);
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mood-btn:hover {
+    transform: scale(1.2);
+    background: var(--pink-light);
+    border-color: var(--pink);
+}
+
+.mood-btn.selected {
+    background: var(--pink-light);
+    border-color: var(--pink-dark);
+    transform: scale(1.15);
+    box-shadow: 0 4px 12px rgba(255, 181, 194, 0.4);
+}
+
+/* ---------- 日记文本框 ---------- */
+.diary-textarea {
+    width: 100%;
+    padding: 20px;
+    border: 2px solid var(--pink-light);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-primary);
+    background: var(--cream);
+    resize: vertical;
+    min-height: 280px;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.diary-textarea::placeholder {
+    color: var(--text-light);
+    opacity: 0.7;
+}
+
+.diary-textarea:focus {
+    outline: none;
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px rgba(255, 181, 194, 0.15);
+    background: var(--white);
+}
+
+/* ---------- 按钮 ---------- */
+.editor-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-xl);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 16px rgba(255, 181, 194, 0.4);
+    font-family: inherit;
+    letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255, 181, 194, 0.5);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    background: var(--white);
+    color: var(--text-secondary);
+    border: 2px solid var(--pink-light);
+    border-radius: var(--radius-xl);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.btn-secondary:hover {
+    background: var(--cream);
+    border-color: var(--pink);
+}
+
+/* ---------- 结果面板 ---------- */
+.result-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    text-align: center;
+}
+
+.placeholder-content {
+    color: var(--text-light);
+}
+
+.placeholder-icon {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 16px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.placeholder-content p {
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+}
+
+.placeholder-sub {
+    font-size: 0.9rem !important;
+    opacity: 0.7;
+}
+
+/* ---------- 情绪卡片 ---------- */
+.emotion-card {
+    background: var(--cream);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255, 181, 194, 0.1);
+}
+
+.emotion-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+/* 情绪柱状条 */
+.emotion-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.emotion-bar-label {
+    width: 60px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.emotion-bar-track {
+    flex: 1;
+    height: 22px;
+    background: var(--white);
+    border-radius: 11px;
+    overflow: hidden;
+    position: relative;
+}
+
+.emotion-bar-fill {
+    height: 100%;
+    border-radius: 11px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.emotion-bar-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, transparent 50%);
+    border-radius: 11px;
+}
+
+.emotion-bar-value {
+    width: 40px;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+/* 主导情绪展示 */
+.dominant-display {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+}
+
+.dominant-emoji {
+    font-size: 3.5rem;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.dominant-info h4 {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+}
+
+.dominant-info p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* 治愈文案 */
+.healing-card {
+    background: linear-gradient(135deg, #FFF5F5, #F8F0FF);
+    border: 2px solid var(--lavender-light);
+}
+
+.healing-text {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--text-primary);
+    padding: 8px 0;
+}
+
+.healing-text .highlight {
+    background: linear-gradient(180deg, transparent 60%, var(--pink-light) 60%);
+    padding: 0 4px;
+    font-weight: 600;
+}
+
+/* AI 摘要 */
+.ai-summary {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    padding: 8px 0;
+}
+
+/* ---------- 趋势视图 ---------- */
+.trends-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.chart-select {
+    padding: 8px 16px;
+    border: 2px solid var(--pink-light);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    background: var(--cream);
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.chart-select:focus {
+    outline: none;
+    border-color: var(--pink);
+}
+
+.chart-container {
+    position: relative;
+    height: 350px;
+    width: 100%;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* 日记历史列表 */
+.diary-history-list {
+    max-height: 650px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pink-light) transparent;
+}
+
+.diary-history-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.diary-history-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.diary-history-list::-webkit-scrollbar-thumb {
+    background: var(--pink-light);
+    border-radius: 3px;
+}
+
+.history-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-light);
+}
+
+.history-empty span {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.history-item {
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--cream);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--pink-light);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.history-item:hover {
+    border-left-color: var(--pink);
+    box-shadow: var(--shadow-soft);
+    transform: translateX(4px);
+}
+
+.history-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.history-date {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.history-mood {
+    font-size: 1.5rem;
+}
+
+.history-preview {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.history-dominant {
+    display: inline-block;
+    padding: 2px 10px;
+    background: var(--pink-light);
+    border-radius: 10px;
+    font-size: 0.75rem;
+    color: var(--text-primary);
+    margin-top: 4px;
+}
+
+/* ---------- 每日推荐视图 ---------- */
+.discover-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.today-mood-card,
+.daily-tips-card {
+    grid-column: 1 / -1;
+}
+
+/* 今日情绪卡片 */
+.today-mood-card {
+    background: linear-gradient(135deg, var(--pink-light), var(--lavender-light), var(--mint-light));
+    text-align: center;
+}
+
+.mood-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.mood-card-header h3 {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.mood-card-inner {
+    padding: 12px 0;
+}
+
+.today-mood-emoji {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 12px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.today-mood-card h3 {
+    font-size: 1.3rem;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.today-mood-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* 推荐列表 */
+.recommend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.recommend-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--cream);
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+    cursor: default;
+}
+
+.recommend-item:hover {
+    background: var(--cream-dark);
+    transform: translateX(4px);
+}
+
+.recommend-cover {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.3);
+    transition: var(--transition);
+}
+
+.recommend-item:hover .recommend-cover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+/* 封面光泽层 */
+.recommend-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 55%, rgba(0,0,0,0.06) 100%);
+    border-radius: 16px;
+    pointer-events: none;
+}
+
+/* ---------- 封面主图标 ---------- */
+.cover-main-icon {
+    font-size: 2.2rem;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
+    line-height: 1;
+}
+
+/* 音乐封面：唱片装饰 */
+.cover-disc {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.08);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow:
+        0 0 0 5px rgba(255,255,255,0.3),
+        0 0 0 10px rgba(0,0,0,0.06),
+        0 0 0 15px rgba(255,255,255,0.2),
+        0 0 0 20px rgba(0,0,0,0.04),
+        0 0 0 25px rgba(255,255,255,0.1);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cover-disc::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.8);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+}
+
+/* 电影封面：胶片齿孔 */
+.cover-frame-stripes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+}
+
+.cover-frame-stripes::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    right: 8px;
+    height: 6px;
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.9) 0px,
+        rgba(255,255,255,0.9) 5px,
+        transparent 5px,
+        transparent 14px
+    );
+    border-radius: 3px;
+}
+
+.cover-frame-stripes::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    left: 8px;
+    right: 8px;
+    height: 6px;
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.9) 0px,
+        rgba(255,255,255,0.9) 5px,
+        transparent 5px,
+        transparent 14px
+    );
+    border-radius: 3px;
+}
+
+.recommend-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.recommend-info h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.recommend-meta {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-bottom: 3px;
+}
+
+.recommend-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    word-break: break-all;
+}
+
+.recommend-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.tag-calm { background: var(--mint-light); color: #2E7D32; }
+.tag-happy { background: #FFF9C4; color: #F57F17; }
+.tag-sad { background: #E1BEE7; color: #6A1B9A; }
+.tag-anxious { background: #BBDEFB; color: #1565C0; }
+.tag-angry { background: #FFCCBC; color: #BF360C; }
+.tag-grateful { background: #F3E5F5; color: #7B1FA2; }
+.tag-excited { background: #FFE0B2; color: #E65100; }
+.tag-tired { background: #CFD8DC; color: #37474F; }
+
+/* 小贴士 */
+.tips-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    background: var(--cream);
+    border-radius: var(--radius-md);
+}
+
+.tip-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.tip-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* ---------- 页脚 ---------- */
+.app-footer {
+    text-align: center;
+    padding: 40px 20px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-120px);
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: var(--radius-xl);
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 8px 32px rgba(201, 177, 255, 0.4);
+    z-index: 1000;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+    letter-spacing: 1px;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 768px) {
+    .app-container {
+        padding: 12px;
+    }
+
+    .app-title {
+        font-size: 1.5rem;
+    }
+
+    .logo-icon {
+        font-size: 2.2rem;
+    }
+
+    .nav-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .diary-textarea {
+        min-height: 200px;
+    }
+
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .editor-actions {
+        flex-direction: column;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+
+    .recommend-cover {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+    }
+
+    .recommend-cover::after {
+        border-radius: 12px;
+    }
+
+    .cover-main-icon {
+        font-size: 1.8rem;
+    }
+
+    .cover-disc {
+        width: 36px;
+        height: 36px;
+        box-shadow:
+            0 0 0 3px rgba(255,255,255,0.3),
+            0 0 0 7px rgba(0,0,0,0.06),
+            0 0 0 11px rgba(255,255,255,0.2),
+            0 0 0 15px rgba(0,0,0,0.04);
+    }
+
+    .cover-frame-stripes::before,
+    .cover-frame-stripes::after {
+        height: 4px;
+    }
+}
+
+/* ---------- 加载动画 ---------- */
+@keyframes shimmer {
+    0% { background-position: -200px 0; }
+    100% { background-position: 200px 0; }
+}
+
+.loading {
+    background: linear-gradient(90deg, var(--cream) 25%, var(--cream-dark) 50%, var(--cream) 75%);
+    background-size: 400px 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ---------- 打印样式隐藏装饰 ---------- */
+@media print {
+    .floating-decorations,
+    .app-nav,
+    .editor-actions,
+    .mood-quick-select {
+        display: none !important;
+    }
+}

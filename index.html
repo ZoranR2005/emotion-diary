@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 情绪治愈日记 - 小暖</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- 浮动装饰元素 -->
+    <div class="floating-decorations">
+        <span class="float-item" style="top:10%;left:5%;animation-delay:0s">🌸</span>
+        <span class="float-item" style="top:20%;right:8%;animation-delay:1.5s">⭐</span>
+        <span class="float-item" style="top:60%;left:3%;animation-delay:3s">🌿</span>
+        <span class="float-item" style="top:75%;right:5%;animation-delay:2s">💫</span>
+        <span class="float-item" style="top:40%;left:92%;animation-delay:4s">🦋</span>
+        <span class="float-item" style="top:85%;left:88%;animation-delay:0.8s">🌷</span>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="app-container">
+        <!-- 头部 -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <span class="logo-icon">🧸</span>
+                    <h1 class="app-title">情绪治愈日记</h1>
+                    <span class="mascot-name">— 小暖陪你 —</span>
+                </div>
+                <p class="header-subtitle">每一天的情绪，都值得被温柔以待 ✨</p>
+            </div>
+            <div class="header-decoration">
+                <span>☁️</span><span>🌈</span><span>☁️</span>
+            </div>
+        </header>
+
+        <!-- 导航 -->
+        <nav class="app-nav">
+            <button class="nav-btn active" data-view="diary">
+                <span class="nav-icon">📝</span>
+                <span>写日记</span>
+            </button>
+            <button class="nav-btn" data-view="trends">
+                <span class="nav-icon">📊</span>
+                <span>情绪趋势</span>
+            </button>
+            <button class="nav-btn" data-view="discover">
+                <span class="nav-icon">🎵</span>
+                <span>每日推荐</span>
+            </button>
+        </nav>
+
+        <!-- 主要内容区 -->
+        <main class="app-main">
+            <!-- ========== 写日记视图 ========== -->
+            <section id="view-diary" class="view active">
+                <div class="diary-layout">
+                    <!-- 左侧：日记编辑区 -->
+                    <div class="diary-panel editor-panel">
+                        <div class="panel-header">
+                            <h2>✍️ 今日日记</h2>
+                            <input type="date" id="diary-date" class="diary-date-input">
+                        </div>
+                        <div class="mood-quick-select">
+                            <span class="mood-label">此刻心情：</span>
+                            <button class="mood-btn" data-mood="happy" title="开心">😊</button>
+                            <button class="mood-btn" data-mood="calm" title="平静">😌</button>
+                            <button class="mood-btn" data-mood="sad" title="难过">😢</button>
+                            <button class="mood-btn" data-mood="anxious" title="焦虑">😰</button>
+                            <button class="mood-btn" data-mood="angry" title="生气">😤</button>
+                            <button class="mood-btn" data-mood="grateful" title="感恩">🥰</button>
+                            <button class="mood-btn" data-mood="excited" title="兴奋">🤩</button>
+                            <button class="mood-btn" data-mood="tired" title="疲惫">😴</button>
+                        </div>
+                        <textarea
+                            id="diary-input"
+                            class="diary-textarea"
+                            placeholder="亲爱的，今天过得怎么样呀？在这里写下你的心情吧...&#10;&#10;✨ 小暖会认真倾听你的每一句话哦～"
+                            rows="12"
+                        ></textarea>
+                        <div class="editor-actions">
+                            <button id="btn-analyze" class="btn-primary">
+                                <span>🔍</span> 分析情绪并保存
+                            </button>
+                            <button id="btn-clear" class="btn-secondary">
+                                <span>🗑️</span> 清空
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 右侧：分析结果区 -->
+                    <div class="diary-panel result-panel">
+                        <div class="panel-header">
+                            <h2>💝 情绪分析与治愈文案</h2>
+                        </div>
+                        <div id="result-placeholder" class="result-placeholder">
+                            <div class="placeholder-content">
+                                <span class="placeholder-icon">🐣</span>
+                                <p>写日记后点击"分析情绪并保存"</p>
+                                <p class="placeholder-sub">小暖会为你分析情绪，生成专属治愈文案哦～</p>
+                            </div>
+                        </div>
+                        <div id="result-content" class="result-content" style="display:none;">
+                            <!-- 情绪分布 -->
+                            <div class="emotion-card">
+                                <h3>📊 情绪分布</h3>
+                                <div class="emotion-bars" id="emotion-bars"></div>
+                            </div>
+                            <!-- 主导情绪 -->
+                            <div class="emotion-card">
+                                <h3>🎯 主导情绪</h3>
+                                <div id="dominant-emotion" class="dominant-display"></div>
+                            </div>
+                            <!-- 治愈文案 -->
+                            <div class="emotion-card healing-card">
+                                <h3>🌻 小暖的治愈文案</h3>
+                                <div id="healing-text" class="healing-text"></div>
+                            </div>
+                            <!-- AI 摘要 -->
+                            <div class="emotion-card">
+                                <h3>🤖 AI 心情摘要</h3>
+                                <div id="ai-summary" class="ai-summary"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== 情绪趋势视图 ========== -->
+            <section id="view-trends" class="view">
+                <div class="trends-layout">
+                    <!-- 趋势图表 -->
+                    <div class="trends-chart-panel">
+                        <div class="panel-header">
+                            <h2>📈 情绪趋势图</h2>
+                            <div class="chart-controls">
+                                <select id="chart-range" class="chart-select">
+                                    <option value="7">最近7天</option>
+                                    <option value="14">最近14天</option>
+                                    <option value="30">最近30天</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="emotion-trend-chart"></canvas>
+                        </div>
+                        <div class="chart-container" style="height:300px;margin-top:20px;">
+                            <canvas id="emotion-radar-chart"></canvas>
+                        </div>
+                    </div>
+                    <!-- 日记历史 -->
+                    <div class="trends-history-panel">
+                        <div class="panel-header">
+                            <h2>📚 日记历史</h2>
+                        </div>
+                        <div id="diary-history" class="diary-history-list">
+                            <div class="history-empty">
+                                <span>📭</span>
+                                <p>还没有日记记录哦～</p>
+                                <p>快去写第一篇日记吧！</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== 每日推荐视图 ========== -->
+            <section id="view-discover" class="view">
+                <div class="discover-layout">
+                    <!-- 情绪卡片 -->
+                    <div class="today-mood-card" id="today-mood-card">
+                        <div class="mood-card-header">
+                            <h3 id="discover-mood-title">今日情绪</h3>
+                            <input type="date" id="discover-date" class="diary-date-input">
+                        </div>
+                        <div class="mood-card-inner">
+                            <span class="today-mood-emoji" id="discover-mood-emoji">🤗</span>
+                            <h3><span id="today-mood-text">还没记录哦</span></h3>
+                            <p id="today-mood-desc">快去写日记，让小暖了解你的心情吧～</p>
+                        </div>
+                    </div>
+
+                    <!-- 音乐推荐 -->
+                    <div class="recommend-panel">
+                        <div class="panel-header">
+                            <h2>🎵 音乐推荐</h2>
+                            <p class="panel-subtitle">根据你的情绪，为你精选治愈音乐</p>
+                        </div>
+                        <div id="music-recommendations" class="recommend-list"></div>
+                    </div>
+
+                    <!-- 电影推荐 -->
+                    <div class="recommend-panel">
+                        <div class="panel-header">
+                            <h2>🎬 电影推荐</h2>
+                            <p class="panel-subtitle">一部好电影，温暖你的心灵</p>
+                        </div>
+                        <div id="movie-recommendations" class="recommend-list"></div>
+                    </div>
+
+                    <!-- 今日小贴士 -->
+                    <div class="daily-tips-card">
+                        <div class="panel-header">
+                            <h2>💡 今日治愈小贴士</h2>
+                        </div>
+                        <div id="daily-tips" class="tips-content"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <span>🌸</span>
+                <p>小暖情绪治愈日记 — 愿每一天都被温柔以待</p>
+                <span>🌸</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
